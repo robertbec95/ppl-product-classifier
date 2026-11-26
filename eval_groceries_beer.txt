@@ -1,0 +1,69 @@
+overall accuracy: 88.4%
+average per-class recall: 84.1%
+    apple  n= 182  recall= 94%  confused with: tomato 5, lime 4
+asparagus  n=   8  recall=100%  confused with: 
+aubergine  n=  13  recall=100%  confused with: 
+  avocado  n=  27  recall= 89%  confused with: mango 2, passion_fruit 1
+   banana  n=  27  recall=100%  confused with: 
+    beans  n=  12  recall= 75%  confused with: tomato_sauce 2, nuts 1
+     beer  n=  56  recall= 93%  confused with: coffee 1, chocolate 1
+  cabbage  n=  11  recall= 64%  confused with: melon 2, papaya 2
+     cake  n=  21  recall= 95%  confused with: tea 1
+    candy  n=  62  recall= 90%  confused with: chips 2, chocolate 1
+  carrots  n=  28  recall= 93%  confused with: pear 1, asparagus 1
+   cereal  n=  45  recall= 96%  confused with: chips 1, coffee 1
+    chips  n=  21  recall=100%  confused with: 
+chocolate  n=  52  recall= 79%  confused with: chips 2, coffee 2
+   coffee  n=  32  recall= 88%  confused with: chocolate 3, pasta 1
+     corn  n=  14  recall=100%  confused with: 
+ cucumber  n=  20  recall= 65%  confused with: zucchini 3, tomato 2
+     fish  n=  11  recall=100%  confused with: 
+    flour  n=  14  recall= 50%  confused with: cereal 3, milk 2
+   garlic  n=  18  recall= 94%  confused with: ginger 1
+   ginger  n=  11  recall=  0%  confused with: asparagus 3, nuts 3
+    honey  n=  25  recall= 92%  confused with: jam 2
+      jam  n=  34  recall= 88%  confused with: coffee 1, honey 1
+    juice  n= 175  recall= 98%  confused with: vinegar 2, soda 2
+     kiwi  n=  29  recall= 86%  confused with: passion_fruit 3, chocolate 1
+     leek  n=  11  recall=100%  confused with: 
+    lemon  n=  29  recall= 41%  confused with: red_grapefruit 7, satsumas 4
+     lime  n=  18  recall= 83%  confused with: mango 2, pear 1
+    mango  n=  13  recall= 38%  confused with: apple 5, papaya 2
+    melon  n=  96  recall= 97%  confused with: orange 1, red_grapefruit 1
+     milk  n= 118  recall= 99%  confused with: candy 1
+ mushroom  n=  23  recall= 87%  confused with: asparagus 2, passion_fruit 1
+nectarine  n=  21  recall= 52%  confused with: apple 10
+     nuts  n=  23  recall= 91%  confused with: chocolate 1, chips 1
+ oat_milk  n=  17  recall= 94%  confused with: oatghurt 1
+ oatghurt  n=  19  recall= 95%  confused with: yoghurt 1
+      oil  n=  22  recall= 82%  confused with: water 2, vinegar 1
+    onion  n=  25  recall= 68%  confused with: potato 4, passion_fruit 2
+   orange  n=  41  recall= 66%  confused with: satsumas 9, red_grapefruit 5
+   papaya  n=  11  recall= 91%  confused with: apple 1
+passion_fruit  n=  21  recall= 81%  confused with: nectarine 2, kiwi 1
+    pasta  n=  23  recall= 74%  confused with: chocolate 2, cereal 1
+    peach  n=  24  recall= 88%  confused with: apple 2, orange 1
+     pear  n=  63  recall= 71%  confused with: apple 13, kiwi 1
+   pepper  n=  56  recall=100%  confused with: 
+pineapple  n=  16  recall= 94%  confused with: asparagus 1
+     plum  n=  14  recall= 64%  confused with: juice 3, apple 1
+pomegranate  n=  16  recall= 62%  confused with: apple 3, passion_fruit 1
+   potato  n=  42  recall= 98%  confused with: mushroom 1
+ red_beet  n=   8  recall=100%  confused with: 
+red_grapefruit  n=  24  recall= 50%  confused with: orange 8, satsumas 3
+     rice  n=  22  recall= 95%  confused with: tea 1
+ satsumas  n=  39  recall= 67%  confused with: orange 8, red_grapefruit 4
+     soda  n=  22  recall= 86%  confused with: water 2, juice 1
+sour_cream  n=  24  recall= 83%  confused with: milk 2, yoghurt 2
+sour_milk  n=  11  recall=100%  confused with: 
+ soy_milk  n=  38  recall= 95%  confused with: soyghurt 2
+ soyghurt  n=  37  recall=100%  confused with: 
+   spices  n=  35  recall= 97%  confused with: vinegar 1
+    sugar  n=  22  recall= 95%  confused with: milk 1
+      tea  n=  49  recall= 96%  confused with: beer 1, cereal 1
+   tomato  n=  65  recall=100%  confused with: 
+tomato_sauce  n=  26  recall= 85%  confused with: jam 2, water 1
+  vinegar  n=  14  recall= 79%  confused with: oil 1, beer 1
+    water  n=  28  recall= 93%  confused with: beer 1, candy 1
+  yoghurt  n= 104  recall= 98%  confused with: sour_cream 2
+ zucchini  n=  21  recall= 71%  confused with: cucumber 5, asparagus 1

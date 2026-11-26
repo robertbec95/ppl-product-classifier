@@ -1,0 +1,184 @@
+
+val accuracy / avg recall by weight decay, class balancing:
+  wd=0      balanced=False  91.1% / 87.7%
+  wd=1e-05  balanced=False  93.4% / 90.4%
+  wd=0.0001 balanced=False  93.3% / 90.5%
+  wd=0.001  balanced=False  92.8% / 89.8%
+  wd=0.01   balanced=False  77.9% / 69.6%
+  wd=0      balanced=True   91.9% / 88.5%
+  wd=1e-05  balanced=True   93.1% / 90.1%
+  wd=0.0001 balanced=True   93.3% / 90.5%
+  wd=0.001  balanced=True   92.8% / 90.4%
+  wd=0.01   balanced=True   89.4% / 87.3%
+chosen: wd=1e-05 balanced=False
+ensemble weight on CLIP (picked on val): 0.8
+saved classifier -> models/grocery_clip_L14.npz
+
+TEST all classes (n=3491)
+  YOLO      accuracy 70.4%   avg per-class recall 60.3%
+  CLIP      accuracy 91.6%   avg per-class recall 88.1%
+  ensemble  accuracy 91.9%   avg per-class recall 88.4%
+
+TEST original (67) classes (n=2299)
+  YOLO      accuracy 83.0%   avg per-class recall 78.8%
+  CLIP      accuracy 96.4%   avg per-class recall 95.9%
+  ensemble  accuracy 96.7%   avg per-class recall 96.1%
+
+TEST new (85) classes (n=1192)
+  YOLO      accuracy 46.1%   avg per-class recall 45.8%
+  CLIP      accuracy 82.3%   avg per-class recall 82.0%
+  ensemble  accuracy 82.7%   avg per-class recall 82.4%
+
+             class    n   YOLO  CLIP   ens
+           liqueur   16     0%   31%   31%  (new)
+             cider   10    40%   50%   50%  (new)
+    red_grapefruit   24    46%   54%   50%
+       conditioner   11    27%   55%   55%  (new)
+             bacon   17    53%   59%   59%  (new)
+       body_lotion   17    35%   59%   59%  (new)
+         margarine   10    50%   60%   60%  (new)
+         ice_cream   10    20%   60%   60%  (new)
+             bread   15     7%   60%   60%  (new)
+        hand_cream    8    38%   62%   62%  (new)
+  cleaning_product    8    50%   62%   62%  (new)
+         rose_wine   17    53%   65%   65%  (new)
+           shaving   17    47%   65%   65%  (new)
+             vodka   12    33%   67%   67%  (new)
+          biscuits   16    38%   69%   69%  (new)
+             syrup   13    23%   69%   69%  (new)
+      energy_drink   10    50%   70%   70%  (new)
+        shower_gel   10     0%   70%   70%  (new)
+       dried_fruit   17    41%   71%   71%  (new)
+    sparkling_wine   11    55%   73%   73%  (new)
+        face_cream   11     0%   64%   73%  (new)
+               rum   11    36%   73%   73%  (new)
+       stock_cubes   15    53%   67%   73%  (new)
+           shampoo   19    16%   74%   74%  (new)
+             pizza   23    52%   70%   74%  (new)
+          hair_dye   16    56%   75%   75%  (new)
+    infant_formula    8    50%   75%   75%  (new)
+         baby_food   12    67%   67%   75%  (new)
+          satsumas   39    56%   77%   77%
+        cigarettes   13    62%   77%   77%  (new)
+          crackers   14    50%   71%   79%  (new)
+ laundry_detergent   20    40%   80%   80%  (new)
+            cheese   15    13%   87%   80%  (new)
+              soup   10    30%   80%   80%  (new)
+            butter   15    20%   80%   80%  (new)
+           perfume   16    44%   81%   81%  (new)
+              pate   27    26%   81%   81%  (new)
+          pastries   11    27%   82%   82%  (new)
+          sausages   11    55%   82%   82%  (new)
+              soap   11    18%   91%   82%  (new)
+         deodorant   17    35%   82%   82%  (new)
+        white_wine   17    41%   82%   82%  (new)
+             mango   13    23%   85%   85%
+           mustard   13    46%   85%   85%  (new)
+          iced_tea   13    23%   85%   85%  (new)
+         dish_soap   20    70%   85%   85%  (new)
+          cucumber   20    70%   80%   85%
+            orange   41    41%   83%   85%
+              salt   14    14%   93%   86%  (new)
+             lemon   29    34%   90%   86%
+              kiwi   29    45%   86%   86%
+    salad_dressing   15    27%   87%   87%  (new)
+       pomegranate   16    44%   81%   88%
+          cat_food   16    50%   88%   88%  (new)
+         sunscreen    8    50%   88%   88%  (new)
+              tofu   16    62%   88%   88%  (new)
+        toothpaste   17    41%   88%   88%  (new)
+        mayonnaise   17    29%   88%   88%  (new)
+              eggs    9    44%   89%   89%  (new)
+        rice_cakes   10    30%   90%   90%  (new)
+         mouthwash   10    80%   80%   90%  (new)
+ frozen_vegetables   20    55%   90%   90%  (new)
+         chocolate   52    81%   90%   90%
+            quinoa   11    18%   91%   91%  (new)
+           lentils   11    55%   91%   91%  (new)
+            whisky   11    45%   91%   91%  (new)
+       almond_milk   11    45%   91%   91%  (new)
+          couscous   11    45%   91%   91%  (new)
+          lip_balm   23    48%   91%   91%  (new)
+            olives   12    67%   92%   92%  (new)
+             peach   24    92%   96%   92%
+             beans   12    75%  100%   92%
+           popcorn   12    33%   92%   92%  (new)
+             honey   25    92%   92%   92%
+           ketchup   13    62%   92%   92%  (new)
+             cream   13    31%   85%   92%  (new)
+              plum   14    50%   93%   93%
+               gin   14    14%   93%   93%  (new)
+           vinegar   14    86%   93%   93%
+               ham   14    64%   93%   93%  (new)
+       chewing_gum   14    50%   86%   93%  (new)
+              beer   56    66%   93%   93%
+         soy_sauce   16    56%   94%   94%  (new)
+          oat_milk   17    88%   94%   94%
+   instant_noodles   18    50%   94%   94%  (new)
+          dog_food   19    84%   95%   95%  (new)
+     hot_chocolate   19    21%   95%   95%  (new)
+        toothbrush   21    95%   95%   95%  (new)
+     passion_fruit   21    67%   90%   95%
+              soda   22    82%   95%   95%
+            cereal   45    91%   91%   96%
+             pasta   23    83%   96%   96%
+        sour_cream   24    75%   96%   96%
+             onion   25    72%   96%   96%
+             water   28    89%   96%   96%
+            coffee   32    84%   94%   97%
+               jam   34    94%   97%   97%
+             melon   96    82%   98%   98%
+              pear   63    70%   98%   98%
+             apple  182    87%   99%   99%
+              milk  118    97%   98%   99%
+             juice  175    97%   99%   99%
+              cake   21    95%  100%  100%
+         sour_milk   11   100%  100%  100%
+          soy_milk   38   100%  100%  100%
+             candy   62    87%   98%  100%
+              leek   11    91%  100%  100%
+           cabbage   11    64%  100%  100%
+            spices   35    89%  100%  100%
+             sugar   22    95%   95%  100%
+         batteries   14    86%  100%  100%  (new)
+               tea   49    96%   98%  100%
+           carrots   28    89%  100%  100%
+      toilet_paper   16    75%  100%  100%  (new)
+            tomato   65    97%  100%  100%
+      tomato_sauce   26    81%  100%  100%
+           avocado   27    78%  100%  100%
+         aubergine   13   100%  100%  100%
+         wet_wipes   18    56%  100%  100%  (new)
+         asparagus    8   100%  100%  100%
+          soyghurt   37   100%  100%  100%
+            banana   27    85%  100%  100%
+           diapers   16    81%  100%  100%  (new)
+             chips   21   100%  100%  100%
+              lime   18    72%  100%  100%
+            hummus   13    38%  100%  100%  (new)
+           yoghurt  104    97%  100%  100%
+          mushroom   23    78%  100%  100%
+       nail_polish   13    92%  100%  100%  (new)
+         nectarine   21    38%  100%  100%
+              nuts   23    83%  100%  100%
+          oatghurt   19    95%  100%  100%
+               oil   22    82%  100%  100%
+            ginger   11     0%  100%  100%
+            papaya   11    91%  100%  100%
+            garlic   18    78%  100%  100%
+        cereal_bar   14    50%  100%  100%  (new)
+     peanut_butter   16    81%  100%  100%  (new)
+             fries   13    92%  100%  100%  (new)
+             pesto   10    80%  100%  100%  (new)
+         pineapple   16    88%  100%  100%
+             flour   14    50%  100%  100%
+              fish   11    91%  100%  100%
+            potato   42    90%  100%  100%
+          red_beet    8   100%  100%  100%
+          red_wine    8    50%  100%  100%  (new)
+              rice   22    95%  100%  100%
+              corn   14    93%  100%  100%
+  chocolate_spread   10    80%  100%  100%  (new)
+     sanitary_pads   13    69%  100%  100%  (new)
+            pepper   56    95%  100%  100%
+          zucchini   21    57%  100%  100%

@@ -1,0 +1,68 @@
+overall accuracy: 88.1%
+average per-class recall: 83.6%
+    apple  n= 182  recall= 95%  confused with: lime 4, tomato 2
+asparagus  n=   8  recall=100%  confused with: 
+aubergine  n=  13  recall=100%  confused with: 
+  avocado  n=  27  recall= 89%  confused with: mango 2, passion_fruit 1
+   banana  n=  27  recall=100%  confused with: 
+    beans  n=  12  recall= 75%  confused with: tomato_sauce 2, nuts 1
+  cabbage  n=  11  recall= 82%  confused with: melon 1, papaya 1
+     cake  n=  21  recall= 90%  confused with: chocolate 1, tea 1
+    candy  n=  62  recall= 92%  confused with: chips 2, milk 2
+  carrots  n=  28  recall= 93%  confused with: pear 2
+   cereal  n=  45  recall= 96%  confused with: candy 2
+    chips  n=  21  recall=100%  confused with: 
+chocolate  n=  52  recall= 75%  confused with: cereal 3, tea 2
+   coffee  n=  32  recall= 88%  confused with: chocolate 3, fish 1
+     corn  n=  14  recall= 93%  confused with: honey 1
+ cucumber  n=  20  recall= 70%  confused with: zucchini 3, tomato 2
+     fish  n=  11  recall=100%  confused with: 
+    flour  n=  14  recall= 43%  confused with: tea 2, cereal 2
+   garlic  n=  18  recall= 89%  confused with: potato 1, ginger 1
+   ginger  n=  11  recall= 18%  confused with: red_beet 4, mushroom 2
+    honey  n=  25  recall= 96%  confused with: jam 1
+      jam  n=  34  recall= 97%  confused with: candy 1
+    juice  n= 175  recall= 99%  confused with: vinegar 1, soda 1
+     kiwi  n=  29  recall= 93%  confused with: avocado 1, red_grapefruit 1
+     leek  n=  11  recall= 91%  confused with: milk 1
+    lemon  n=  29  recall= 52%  confused with: red_grapefruit 6, lime 4
+     lime  n=  18  recall= 83%  confused with: mango 2, pear 1
+    mango  n=  13  recall= 38%  confused with: apple 6, lemon 1
+    melon  n=  96  recall= 98%  confused with: lemon 1, pear 1
+     milk  n= 118  recall= 99%  confused with: cereal 1
+ mushroom  n=  23  recall= 87%  confused with: asparagus 1, red_beet 1
+nectarine  n=  21  recall= 52%  confused with: apple 10
+     nuts  n=  23  recall= 91%  confused with: chocolate 1, chips 1
+ oat_milk  n=  17  recall= 82%  confused with: oatghurt 3
+ oatghurt  n=  19  recall=100%  confused with: 
+      oil  n=  22  recall= 86%  confused with: spices 1, juice 1
+    onion  n=  25  recall= 72%  confused with: potato 4, mushroom 1
+   orange  n=  41  recall= 59%  confused with: red_grapefruit 8, satsumas 7
+   papaya  n=  11  recall= 91%  confused with: apple 1
+passion_fruit  n=  21  recall= 86%  confused with: nectarine 1, kiwi 1
+    pasta  n=  23  recall= 78%  confused with: chocolate 2, chips 1
+    peach  n=  24  recall= 92%  confused with: apple 2
+     pear  n=  63  recall= 67%  confused with: apple 11, mango 3
+   pepper  n=  56  recall= 95%  confused with: tomato 3
+pineapple  n=  16  recall= 88%  confused with: asparagus 2
+     plum  n=  14  recall= 36%  confused with: passion_fruit 4, juice 2
+pomegranate  n=  16  recall= 25%  confused with: apple 6, nectarine 4
+   potato  n=  42  recall= 98%  confused with: mushroom 1
+ red_beet  n=   8  recall=100%  confused with: 
+red_grapefruit  n=  24  recall= 54%  confused with: orange 5, satsumas 3
+     rice  n=  22  recall= 95%  confused with: cereal 1
+ satsumas  n=  39  recall= 62%  confused with: orange 10, red_grapefruit 4
+     soda  n=  22  recall= 86%  confused with: juice 2, water 1
+sour_cream  n=  24  recall= 79%  confused with: yoghurt 4, milk 1
+sour_milk  n=  11  recall=100%  confused with: 
+ soy_milk  n=  38  recall=100%  confused with: 
+ soyghurt  n=  37  recall=100%  confused with: 
+   spices  n=  35  recall= 89%  confused with: juice 2, coffee 1
+    sugar  n=  22  recall= 86%  confused with: tomato_sauce 1, tea 1
+      tea  n=  49  recall= 94%  confused with: coffee 1, milk 1
+   tomato  n=  65  recall= 98%  confused with: apple 1
+tomato_sauce  n=  26  recall= 88%  confused with: water 1, candy 1
+  vinegar  n=  14  recall= 93%  confused with: oil 1
+    water  n=  28  recall= 96%  confused with: candy 1
+  yoghurt  n= 104  recall= 99%  confused with: sour_cream 1
+ zucchini  n=  21  recall= 81%  confused with: cucumber 3, leek 1
