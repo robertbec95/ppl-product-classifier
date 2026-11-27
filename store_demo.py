@@ -41,7 +41,7 @@ def main():
     # products
     ap.add_argument("--product-detector", type=Path,
                     default=grocery_demo.find_weights("detect", "sku110k_ft") or grocery_demo.find_weights("detect", "sku110k"))
-    ap.add_argument("--classifier", type=Path, default=grocery_demo.find_weights("classify", "groceries_beer") or grocery_demo.find_weights("classify", "groceries_padded"))
+    ap.add_argument("--classifier", type=Path, default=grocery_demo.find_weights("classify", "groceries_152") or grocery_demo.find_weights("classify", "groceries_beer") or grocery_demo.find_weights("classify", "groceries_padded"))
     ap.add_argument("--product-conf", type=float, default=0.4)
     ap.add_argument("--min-cls-conf", type=float, default=0.5)
     ap.add_argument("--brands", action="store_true")
