@@ -6,6 +6,11 @@ crop gets the brand whose gallery photos it is closest to. CLIP also reads logos
 a text prompt per brand ("a photo of Milka packaging") is mixed in with weight --text-weight.
 Adding a brand = adding a folder of photos to data/brands/gallery/.
 
+A folder whose name starts with "_" (e.g. gallery/_none/) holds things that are *not* a brand: boxes,
+bags, shelf edges from the store the camera watches. A crop closest to one of those is reported as
+unknown. Without them, gallery photos taken in that store pull every other crop from the same shelf
+(same light, same background) towards whichever brand has the most photos.
+
 Most products on a real shelf are not in the gallery, so a crop whose best score is under
 --threshold is reported as unknown (None). `eval` measures both sides of that trade-off: accuracy on
 the held-out brand photos, and how many Grocery Store Dataset packages (Arla, Tropicana, Oatly, ...:
@@ -92,6 +97,7 @@ class BrandID:
             raise SystemExit(f"no gallery images under {self.gallery}; run build_brand_gallery.py first")
         self.tags = sorted({p.parent.name for p in paths})
         self.names = [display_name(t) for t in self.tags]
+        self.negative = np.array([t.startswith("_") for t in self.tags])  # "not a brand" folders
         self.gallery_emb, self.gallery_brand = self._gallery_embeddings(paths)
         self.text_emb = self._text_embeddings()
 
@@ -146,7 +152,20 @@ class BrandID:
         if not self.text_weight:
             return image
         text = (emb @ self.text_emb.T - 0.2) / 0.15 * 0.4 + 0.5  # ~0.2 -> 0.5, ~0.35 -> 0.9
-        return (image + self.text_weight * text) / (1 + self.text_weight)
+        mixed = (image + self.text_weight * text) / (1 + self.text_weight)
+        if self.negative.any() and not self.negative.all():
+            # "a photo of _none packaging" means nothing, so a "not a brand" folder gets the same text
+            # adjustment as the best brand: it wins exactly when the crop *looks* more like it.
+            brands = np.where(~self.negative)[0]
+            best = brands[mixed[:, brands].argmax(1)]
+            rows = np.arange(len(emb))
+            mixed[:, self.negative] = image[:, self.negative] + (mixed[rows, best] - image[rows, best])[:, None]
+        return mixed
+
+    def accept(self, s):
+        """Scores (n, n_brands) -> (best column, whether it counts as a brand) per row."""
+        best = s.argmax(1)
+        return best, (s[np.arange(len(s)), best] >= self.threshold) & ~self.negative[best]
 
     def __call__(self, crops):
         """crops: BGR arrays. Returns [(brand display name or None, score)]."""
@@ -159,8 +178,8 @@ class BrandID:
         if not len(emb):
             return []
         s = self.scores(emb)
-        best = s.argmax(1)
-        return [(self.names[b] if s[i, b] >= self.threshold else None, float(s[i, b])) for i, b in enumerate(best)]
+        best, ok = self.accept(s)
+        return [(self.names[b] if ok[i] else None, float(s[i, b])) for i, b in enumerate(best)]
 
 
 def load_test(test_dir, tags):
@@ -208,6 +227,9 @@ def evaluate(ids, args):
         if tw is None:  # text only: pure zero-shot, no gallery
             pos = (pos_emb @ ids.text_emb.T - 0.2) / 0.15 * 0.4 + 0.5
             neg = (neg_emb @ ids.text_emb.T - 0.2) / 0.15 * 0.4 + 0.5 if len(negatives) else np.zeros((0, 1))
+            pos[:, ids.negative] = -1  # no gallery, so no "not a brand" photos either
+            if len(negatives):
+                neg[:, ids.negative] = -1
         else:
             saved, ids.text_weight = ids.text_weight, tw
             pos, neg = ids.scores(pos_emb), ids.scores(neg_emb) if len(negatives) else np.zeros((0, 1))
@@ -217,10 +239,11 @@ def evaluate(ids, args):
         if len(negatives):
             print("  threshold  brand recall  wrong brand  unknown pkgs given a brand")
             for t in args.sweep:
-                kept = pos.max(1) >= t
+                kept = (pos.max(1) >= t) & ~ids.negative[pos.argmax(1)]
                 right = kept & (pos.argmax(1) == labels)
+                neg_kept = (neg.max(1) >= t) & ~ids.negative[neg.argmax(1)]
                 print(f"  {t:9.2f}  {right.mean():12.1%}  {(kept & ~right).mean():11.1%}  "
-                      f"{(neg.max(1) >= t).mean():26.1%}")
+                      f"{neg_kept.mean():26.1%}")
 
     pos = ids.scores(pos_emb)
     pred = pos.argmax(1)
@@ -229,7 +252,7 @@ def evaluate(ids, args):
         m = labels == b
         if not m.any():
             continue
-        ok = (pred[m] == b) & (pos[m].max(1) >= ids.threshold)
+        ok = (pred[m] == b) & ids.accept(pos[m])[1]
         wrong = Counter(ids.names[p] for p in pred[m][pred[m] != b])
         print(f"  {ids.names[b]:16s} n={m.sum():2d}  recall={ok.mean():4.0%}  "
               f"confused with: {', '.join(f'{n} {c}' for n, c in wrong.most_common(2))}")

@@ -7,3 +7,5 @@ runs/
 *.pt
 *.log
 bus.jpg
+snapshots/
+data.zip

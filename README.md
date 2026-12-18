@@ -60,7 +60,7 @@ python camera_demo.py --source bus.jpg --save out.jpg
 python store_demo.py --source 1           # e.g. iPhone via Continuity Camera
 ```
 
-`--source` takes a camera index or an image path. Demos default to CPU (`--device mps` for the Apple GPU). Press `q` to quit the live window.
+`--source` takes a camera index or an image path. Demos default to CPU (`--device mps` for the Apple GPU). Press `q` to quit the live window; in `store_demo.py`, `s` saves the current frame (raw and annotated) to `snapshots/`.
 
 ## Rebuilding the data and models
 
@@ -72,6 +72,7 @@ python store_demo.py --source 1           # e.g. iPhone via Continuity Camera
 | Grocery classifier | `yolo classify train model=yolo11n-cls.pt data=datasets/groceries_padded imgsz=224 epochs=60 patience=15` |
 | CLIP head + ensemble | `clip_probe.py` (add `--model ViT-L-14 --pretrained laion2b_s32b_b82k --out models/grocery_clip_L14.npz` for L/14) |
 | Brand gallery | `build_brand_gallery.py`, evaluated with `python brand_id.py eval` |
+| Brands from your own camera | `crop_products.py` cuts every product out of `snapshots/` into `data/brands/inbox/` for sorting into gallery folders |
 | Person attributes | `convert_peta.py`, `pad_dataset.py`, then `yolo classify train ... imgsz=128` |
 | Per-class evaluation | `eval_per_class.py <weights> <dataset>` |
 
@@ -80,6 +81,7 @@ Each script's docstring has the details and the expected folder layout.
 ## Notes
 
 - **Brands** aren't a trained classifier: crops are matched by CLIP embedding against a folder of reference photos per brand (`data/brands/gallery/<brand>/`), mixed with a text prompt per brand. Adding a brand means adding a folder of photos. Crops scoring under the threshold (default 0.66) are reported as unknown.
+- **Store-specific galleries**: reference photos taken with the store's own camera match that store far better, but they also pull every other crop from the same shelf (same light and background) towards the brand with the most photos. A folder starting with `_` (e.g. `gallery/_none/`) holds crops that are *not* a brand (boxes, bags, shelf edges); a crop closest to it is reported as unknown. Keep about 10 varied photos per brand, including side and back views.
 - **Colors** are a rule on HSV pixels, not a model, using the same 11 color names as the PETA person models.
 - **Training on an 8 GB M1**: the SKU-110K detector diverged to NaN at batch 8 as MPS memory ran out; batch 4 trained stably.
 

@@ -15,6 +15,7 @@ cover a detected person are dropped. Press q to quit the live window.
 """
 
 import argparse
+import time
 from pathlib import Path
 
 import cv2
@@ -69,7 +70,7 @@ def main():
             from brand_id import BrandID
 
             brand_id = BrandID(device=args.device, threshold=args.brand_threshold)
-            print(f"brands: {len(brand_id.names)}")
+            print(f"brands: {(~brand_id.negative).sum()}")
         clip_cls = grocery_demo.load_clip_classifier(args.clip_head, args.device, brand_id) if args.clip else None
         products = dict(detector=YOLO(str(args.product_detector)), classifier=YOLO(str(args.classifier)),
                         conf=args.product_conf, device=args.device, min_cls_conf=args.min_cls_conf,
@@ -114,10 +115,18 @@ def main():
             break
         frames += 1
         canvas, _, _ = annotate(frame)
-        cv2.imshow("people + products (q to quit)", canvas)
-        if cv2.waitKey(1) & 0xFF == ord("q"):
+        cv2.imshow("people + products (q to quit, s to save)", canvas)
+        key = cv2.waitKey(1) & 0xFF
+        if key == ord("q"):
             print(f"quit after {frames} frames")
             break
+        if key == ord("s"):
+            # The raw frame can be re-run later (e.g. with other thresholds); the annotated one shows what was seen.
+            stamp = time.strftime("%Y%m%d-%H%M%S")
+            Path("snapshots").mkdir(exist_ok=True)
+            cv2.imwrite(f"snapshots/{stamp}_raw.jpg", frame)
+            cv2.imwrite(f"snapshots/{stamp}_annotated.jpg", canvas)
+            print(f"saved snapshots/{stamp}_raw.jpg and _annotated.jpg")
     cap.release()
     cv2.destroyAllWindows()
 

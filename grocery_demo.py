@@ -134,7 +134,7 @@ def main():
         from brand_id import BrandID  # pulls in open_clip; only needed with --brands
 
         brand_id = BrandID(args.brand_gallery, device=args.device, threshold=args.brand_threshold)
-        print(f"brands: {len(brand_id.names)} from {args.brand_gallery}")
+        print(f"brands: {(~brand_id.negative).sum()} from {args.brand_gallery}")
     clip_cls = load_clip_classifier(args.clip_head, args.device, brand_id) if args.clip else None
     run = dict(conf=args.conf, device=args.device, min_cls_conf=args.min_cls_conf,
                brand_id=brand_id, min_brand_px=args.min_brand_px, clip_cls=clip_cls)
